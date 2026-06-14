@@ -12,7 +12,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
   const params = await searchParams;
   const q = params.q || "";
   const result = q ? await searchBooks(q) : null;
-  console.log(result?.docs);
+  
 
   return (
     <main>

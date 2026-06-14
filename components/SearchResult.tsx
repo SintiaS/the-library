@@ -14,7 +14,7 @@ type SearchResultProps = {
 
 export default function SearchResult({ books }: SearchResultProps) {
   return (
-    <section>
+    <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
       {books.map((book) => (
         <BookCard
     key={book.key}
