@@ -1,10 +1,27 @@
 import { connectDB } from "@/lib/mongodb";
 import ReadingBook from "@/models/ReadingBook";
+import RemoveBook from "@/components/RemoveBook";
+import Pagination from "@/components/Pagination";
 
+type ReadingListPageProps = {
+  searchParams: Promise<{
+    page?: string;
+  }>;
+};
 
-export default async function ReadingListPage() {
+export default async function ReadingListPage({
+  searchParams,
+}: ReadingListPageProps) {
   await connectDB();
-  const books = await ReadingBook.find();
+
+  const params = await searchParams;
+  const page = Number(params.page) || 1;
+
+  const numberOfBooks = await ReadingBook.countDocuments();
+
+  const books = await ReadingBook.find()
+    .skip((page - 1) * 10)
+    .limit(10);
 
   return (
     <main className="max-w-6xl mx-auto p-8">
@@ -22,14 +39,22 @@ export default async function ReadingListPage() {
              <img
             src={coverUrl}
             alt={`Omslag för ${book.title}`}
+            className="w-40 mb-4"
               />
             )}
             <h2>{book.title}</h2>
             <p>{book.author}</p>
             <p>{book.year}</p>
+            <RemoveBook id={book._id.toString()} />
           </article>
         )})}
       </section>
+
+          <Pagination
+            numberOfItems={numberOfBooks}
+            page={page}
+            href="/reading-list"
+          />
     </main>
   );
 }

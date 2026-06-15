@@ -1,4 +1,4 @@
-import { addBookToReadingList } from "@/app/books/action";
+import AddBook from "@/components/AddBook";
 
 type BookCardProps = {
   title: string;
@@ -20,25 +20,18 @@ export default function BookCard({
     
 
     return (
-    <article className="mb-6 max-w-xs border p-4 shadow bg-white">
+    <article className="mb-6 max-w-xs border rounded-lg p-4 shadow bg-white">
     {coverUrl && (<img src={coverUrl} alt={`Omslag för ${title}`} className="w-40 mb-3" />
         )}
       <h2 className="font-bold mt-2">{title}</h2>
       <p>{author}</p>
       <p>{year}</p>
-     <form
-        action={async () => {
-          "use server";
-          await addBookToReadingList(title, author, year.toString(), coverId);
-        }}
-      >
-        <button
-            type="submit"
-            className="mt-2 rounded bg-blue-600 px-3 py-1 text-white"
-        >
-            Lägg till i läslista
-        </button>
-    </form>
+      <AddBook
+        title={title}
+        author={author}
+        year={year.toString()}
+        coverId={coverId}
+        />
     </article>
   );
 }
