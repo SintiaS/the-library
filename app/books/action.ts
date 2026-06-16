@@ -10,6 +10,10 @@ export async function addBookToReadingList(
   coverId?: number
 
 ) {
+  if (!title || !author || !year) {
+  throw new Error("Ogiltig bokdata");
+}
+
   await connectDB();
 
   await ReadingBook.create({

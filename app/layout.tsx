@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 
 const geistSans = Geist({
@@ -29,12 +30,59 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-      <nav className="flex gap-4 p-4 border-b mb-8">
-        <a href="/">Hem</a>
-        <a href="/books">Sök böcker</a>
-        <a href="/reading-list">Läslista</a>
-      </nav>
-      {children}
+     <header className="bg-white shadow-md">
+      <nav className="mx-auto flex h-16 w-full items-center px-2">
+          {/* Logotyp */}
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="h-8 w-8 text-slate-800"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 6v13m0-13C9 4.5 6.5 4 3 4v13c3.5 0 6 .5 9 2 3-1.5 5.5-2 9-2V4c-3.5 0-6 .5-9 2Z"
+            />
+          </svg>
+
+          <span className="text-2xl font-serif font-semibold tracking-wide text-blue-900 drop-shadow-md">
+            The Library
+          </span>
+        </Link>
+          
+           <div className="ml-auto flex items-center gap-2">
+            <Link
+              href="/"
+              className=" rounded-md px-4 py-2 text-lg font-bold text-black transition-colors hover:text-gray-300"
+            >
+              Hem
+            </Link>
+
+            <Link
+              href="/books"
+              className="rounded-md px-4 py-2 text-lg font-bold text-black transition-colors hover:text-gray-300"
+            >
+              Sök böcker
+            </Link>
+            <Link
+              href="/reading-list"
+              className="rounded-md px-4 py-2 text-lg font-bold text-black transition-colors hover:text-gray-300"
+            >
+              Läslista
+            </Link>
+    </div>
+  </nav>
+</header>
+      <main className="flex-1">
+        {children}
+      </main>
       </body>
     </html>
   );

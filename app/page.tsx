@@ -1,7 +1,20 @@
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start"></main>
-    </div>
+    <>
+    <main
+      className="min-h-screen bg-cover bg-center px-12"
+      style={{ backgroundImage: "url('/images/image.jpg')" }}
+    >
+      <h1 className=" pt-25 pl-7 text-4xl font-bold mb-8 text-black">Välkommen till {" "}
+      <span className="text-blue-900 drop-shadow-md">
+        The Library
+      </span>
+      </h1>
+      <p className="pl-8 pt-5 text-2xl mb-4 text-black">
+        Här kan du söka efter böcker och spara dina favoriter i din
+        personliga läslista.
+      </p>
+      </main>
+    </>
   );
 }
