@@ -83,7 +83,10 @@ export default function RootLayout({
       <main className="flex-1">
         {children}
       </main>
-      </body>
-    </html>
+      <footer className= "text-blue-900  text-center py-4">
+        <p>&copy; {new Date().getFullYear()} The Library. All rights reserved.</p>
+      </footer>
+    </body>
+  </html>
   );
 }

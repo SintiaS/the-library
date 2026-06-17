@@ -28,27 +28,33 @@ export default async function ReadingListPage({
     <>
       <h1 className="pt-5 pl-20 text-3xl font-bold mb-8 text-black">Min läslista</h1>
       <div className="mx-auto mt-8 max-w-7xl rounded-xl bg-white/75 backdrop-blur-sm">
-      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {books.map((book) => {
             const coverUrl = book.coverId
             ? `https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg`
-            : null;
+            : "/images/placeholder-book.jpg";
 
           return (
-          <article key={book._id.toString()} className="border rounded-lg p-4 shadow bg-white">
-          <h2 className="font-bold mt-2">{book.title}</h2>.
+          <article key={book._id.toString()} className="border rounded-lg p-4 shadow bg-white flex flex-col h-full items-center text-center">
+          <h2 className="mt-2 min-h-14 font-bold flex items-center justify-center">{book.title}</h2>
             {coverUrl && (
-             <Image
-            src={coverUrl}
-            alt={`Omslag för ${book.title}`}
-             width={160}
-            height={240}
-            className="w-40 mb-4"
-              />
+              <div className="flex w-full justify-center">
+                <Image
+                  src={coverUrl}
+                  alt={`Omslag för ${book.title}`}
+                  width={160}
+                  height={240}
+                  className="w-40 mb-3"
+                />
+              </div>
             )}
-            <p>{book.author}</p>
-            <p>{book.year}</p>
-            <RemoveBook id={book._id.toString()} />
+            <div className="mt-1 space-y-1">
+              <p>{book.author}</p>
+              <p>{book.year}</p>
+            </div>
+            <div className="mt-auto pt-1">
+              <RemoveBook id={book._id.toString()} />
+            </div>
           </article>
         )})}
       </section>

@@ -8,8 +8,7 @@ export async function searchBooks(query: string, page:number) {
         }
 
   return await response.json();
-} catch (error) {
-    console.error("Kunde inte hämta böcker:", error);
+} catch {
     return null;
   }
 }

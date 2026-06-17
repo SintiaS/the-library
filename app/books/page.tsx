@@ -11,8 +11,6 @@ type BooksPageProps = {
   }>;
 };
 
-
-
 export default async function BooksPage({ searchParams }: BooksPageProps) {
   const params = await searchParams;
   const q = params.q || "";

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <>
@@ -14,6 +16,13 @@ export default function Home() {
         Här kan du söka efter böcker och spara dina favoriter i din
         personliga läslista.
       </p>
+      <Link
+        href="/books"
+        className="ml-9 mt-8 inline-block rounded bg-blue-900 px-4 py-1 text-lg font-semibold text-white transition hover:bg-blue-800 hover:scale-105"
+      >
+        Sök böcker
+      </Link>
+
       </main>
     </>
   );

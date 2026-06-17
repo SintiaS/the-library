@@ -10,16 +10,28 @@ export async function addBookToReadingList(
   coverId?: number
 
 ) {
-  if (!title || !author || !year) {
-  throw new Error("Ogiltig bokdata");
-}
+  if (!title.trim() || !author.trim() || !year.trim()) {
+    throw new Error("Titel, författare och år måste finnas.");
+  }
 
+  if (year !== "Okänt år" && !/^\d{4}$/.test(year)) {
+    throw new Error("Ogiltigt årtal.");
+  }
+
+  if (coverId !== undefined && typeof coverId !== "number") {
+    throw new Error("Ogiltigt omslags-id.");
+  }
+
+  try {
   await connectDB();
 
   await ReadingBook.create({
-    title,
-    author,
-    year,
+    title: title.trim(),
+    author: author.trim(),
+    year: year.trim(),
     coverId,
   });
+} catch {
+  throw new Error("Kunde inte lägga till boken i läslistan.");
+  }
 }
