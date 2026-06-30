@@ -1,4 +1,20 @@
+1. Klona projektet
+   Ladda ner koden från GitHub till din dator via git clone https://github.com/SintiaS/the-library.git.
+2. Installera beroenden
+   Gå in i mappen the-library och kör npm install för att installera alla Node.js‑paket som projektet behöver.
+3. Skapa en .env.local
+   Projektet använder en MongoDB‑databas, så du måste skapa en fil som heter .env.local i projektets rot. I denna fil behöver du ange din egen anslutningssträng till MongoDB, till exempel:
+
+MONGODB_URI=din-mongodb-anslutningssträng-här
+Anslutningssträngen kan du hämta från din MongoDB Atlas‑instans eller en lokal MongoDB‑installation.
+
+4. Starta projektet
+   När .env.local är på plats kör du npm run dev. Next.js startar då utvecklingsservern, och du kan öppna projektet i webbläsaren på http://localhost:3000.
+5. Navigera i appen
+   Projektspecifika sidor finns under books för att söka och visa böcker samt reading-list för att hantera din läslista.
+
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Hc-bEhvt)
+
 # Inlämningsuppgift - The Library
 
 Denna inlämningsuppgift fokuserar på att du skall lära dig hantera server side kod i next. Du skall hämta data från ett api: <https://openlibrary.org/dev/docs/api/search>
